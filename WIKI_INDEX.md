@@ -42,7 +42,7 @@ Home
 | 9 | [Hunting Artifact](Hunting-Artifact) | concrete artifact lineage | hunting, L1, LightRAG | downstream hunting stages; future evaluation harness |
 | 10 | [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer) | ingestion/retrieval/validation | ingestion sources | hunting artifacts |
 | 11 | [Engineering Validation](Engineering-Validation) | implemented component and integration checks | all modules | current evidence |
-| 12 | [Evaluation Harness](Evaluation-Harness) | designed whole-system performance benchmark; not implemented | complete pipeline and benchmark ground truth | future product results |
+| 12 | [Evaluation Harness](Evaluation-Harness) | reserved | — | — |
 | 13 | [Current Evidence and Results](Current-Results) | verified/partial/unverified engineering evidence; no product score | tests and committed evidence | planning/presentation |
 | 14 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
 | 15 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
@@ -52,9 +52,9 @@ Home
 
 - **New technical stakeholder:** Home → System Overview → System Topology → Current Results.
 - **New developer:** System Topology → Architecture Cross-Reference → relevant subsystem → data model → Design Decisions.
-- **Security/ML reviewer:** Recon → Analysis → Hunting → Hunting Artifact → Engineering Validation → Evaluation Harness.
+- **Security/ML reviewer:** Recon → Analysis → Hunting → Hunting Artifact → Engineering Validation.
 - **Knowledge engineer:** LightRAG / Knowledge Layer → Skills → Hunting Artifact → Current Results.
-- **Presentation author:** System Overview → zoom pages → data-model pages → Engineering Validation → Evaluation Harness → Current Results → [PowerPoint Storyboard](PowerPoint-Storyboard).
+- **Presentation author:** System Overview → zoom pages → data-model pages → Engineering Validation → Current Results → [PowerPoint Storyboard](PowerPoint-Storyboard).
 
 ## Maintenance contract
 

@@ -2,7 +2,7 @@
 
 This page documents how Polyphemus verifies that its individual components and integration seams behave as designed. It answers **"do the system's gears work?"**, not **"how well does Polyphemus discover vulnerabilities across a representative set of target machines?"**
 
-The implemented validation surfaces comprise unit contracts, integration tests against stores and services, end-to-end workflow checks, and component-specific quality measurements for Analysis and LightRAG. The separate [Evaluation Harness](Evaluation-Harness) required to measure whole-system vulnerability-discovery performance is designed but not implemented.
+The implemented validation surfaces comprise unit contracts, integration tests against stores and services, end-to-end workflow checks, and component-specific quality measurements for Analysis and LightRAG. The separate product evaluation harness required to measure whole-system vulnerability-discovery performance is not implemented.
 
 ## Validation architecture
 
@@ -54,9 +54,9 @@ These checks must not be aggregated into a product-performance claim. Passing co
 |---|---|---|
 | Does a parser, state transition, persistence adapter, or API contract behave correctly? | Yes | Engineering Validation |
 | Do selected services interoperate in a live environment? | Yes, when their external gates are available | Engineering Validation |
-| How many target machines were evaluated? | No | [Evaluation Harness](Evaluation-Harness) |
-| What percentage of known vulnerabilities was identified? | No | [Evaluation Harness](Evaluation-Harness) |
-| How does performance vary by target difficulty or vulnerability class? | No | [Evaluation Harness](Evaluation-Harness) |
+| How many target machines were evaluated? | No | Future product evaluation harness |
+| What percentage of known vulnerabilities was identified? | No | Future product evaluation harness |
+| How does performance vary by target difficulty or vulnerability class? | No | Future product evaluation harness |
 
 ## Traceability
 

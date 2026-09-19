@@ -11,7 +11,7 @@ This page reports engineering-validation and historical component evidence. It i
 | What is the vulnerability-identification rate? | NOT AVAILABLE |
 | What are pass@1/pass@3 and false-positive rates? | NOT AVAILABLE |
 
-Those answers require the not-yet-implemented [Evaluation Harness](Evaluation-Harness). The evidence below establishes implementation and component behaviour, not overall vulnerability-discovery performance.
+Those answers require a product evaluation harness that is not yet implemented. The evidence below establishes implementation and component behaviour, not overall vulnerability-discovery performance.
 
 ## VERIFIED from current repository evidence
 
@@ -42,7 +42,7 @@ These results are committed evidence, but are environment-, model-, target-, or 
 
 ## NOT YET VERIFIED
 
-- The complete vulnerability-discovery pipeline has no implemented WebExploitBench runner/oracle or published cross-target result; its design is described on [Evaluation Harness](Evaluation-Harness) and in `docs/design/eval-harness-design.md`.
+- The complete vulnerability-discovery pipeline has no implemented WebExploitBench runner/oracle or published cross-target result; its design is in `docs/design/eval-harness-design.md`.
 - No current rerun of the full pytest suite was established for this documentation snapshot. `pytest --collect-only -q` on 2026-09-18 discovered 3,936 cases, then exited with one collection error because `litellm` was not installed for `tests/test_gateway_reasoning_passthrough.py`; no new green count is claimed.
 - Steel/CDP coverage remains credential- and service-dependent; no fresh live Steel crawl was run here.
 - External LLM, Langfuse, LightRAG, Neo4j, PostgreSQL, and Kali live gates were not all exercised together for this documentation change.

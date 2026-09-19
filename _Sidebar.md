@@ -14,7 +14,6 @@
   - [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer)
 - **Validation & evaluation**
   - [Engineering Validation](Engineering-Validation)
-  - [Evaluation Harness — not implemented](Evaluation-Harness)
   - [Current Evidence and Results](Current-Results)
 - [Architecture Cross-Reference](Architecture-Cross-Reference)
 - [Design Decisions](Design-Decisions)

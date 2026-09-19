@@ -33,7 +33,6 @@ flowchart LR
 - [Skills](Skills) — prompt skills and their runtime loader.
 - [Attack Surface Data Model — L1](Attack-Surface-Data-Model-L1), [Hunting Artifact](Hunting-Artifact), and [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer) — knowledge and evidence.
 - [Engineering Validation](Engineering-Validation) — how components and integration seams are checked.
-- [Evaluation Harness](Evaluation-Harness) — the designed, not-yet-implemented whole-system benchmark.
 - [Current Results](Current-Results) — what repository evidence currently supports.
 - [Architecture Cross-Reference](Architecture-Cross-Reference) — the onboarding matrix.
 - [Design Decisions](Design-Decisions) — choices, alternatives, and current discrepancies.

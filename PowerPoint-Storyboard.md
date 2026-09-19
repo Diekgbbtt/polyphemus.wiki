@@ -130,7 +130,7 @@ Audience: technical stakeholders who need architectural understanding, not code-
 - **Arrows/data flow:** left: fixture → component/workflow → assertion. Right: machine + ground truth → complete execution → oracle → per-machine and aggregate metrics.
 - **Short text:** “We know whether the gears work; we do not yet have a defensible cross-machine performance score.”
 - **Repository modules:** implemented: `tests/`, `analysis/evaluation.py`, `lightrag/evaluation.py`; design only: `docs/design/eval-harness-design.md`.
-- **Wiki:** [Engineering Validation](Engineering-Validation), [Evaluation Harness](Evaluation-Harness).
+- **Wiki:** [Engineering Validation](Engineering-Validation).
 
 ## Slide 14 — Current Evidence, Not a Product Score
 
@@ -140,7 +140,7 @@ Audience: technical stakeholders who need architectural understanding, not code-
 - **Arrows/data flow:** none; use compact metric tiles with date/source footnotes.
 - **Short text:** “Engineering confidence is not product-performance evidence.”
 - **Repository modules:** `STATE.md`, `tests/`, committed benchmark JSON, eval design.
-- **Wiki:** [Current Results](Current-Results), [Evaluation Harness](Evaluation-Harness).
+- **Wiki:** [Current Results](Current-Results).
 
 ## Slide 15 — Current Limitations / Open Work
 
