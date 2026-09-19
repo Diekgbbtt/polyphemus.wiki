@@ -46,7 +46,7 @@ Home
 | 13 | [Current Evidence and Results](Current-Results) | verified/partial/unverified engineering evidence; no product score | tests and committed evidence | planning/presentation |
 | 14 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
 | 15 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
-| 16 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 16-slide architectural presentation plan | all architecture pages | future `.pptx` production |
+| 16 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 13-slide architectural presentation plan | all architecture pages | future `.pptx` production |
 
 ## Narrative paths
 
