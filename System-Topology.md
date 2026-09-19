@@ -107,7 +107,8 @@ flowchart LR
 | LightRAG adapter | `lightrag/` | Retrieve and validate reusable methodology | Structured `KnowledgeQuery`/`QuerySpecV1` | `MethodologyBundle`/validated answer | LightRAG HTTP API, provider, PG bundles |
 | Ingestion | `src/polymerhus/ingestion/` | Normalize, deduplicate, upload and audit knowledge sources | Files/URLs | Source/job records and indexed documents | PostgreSQL, LightRAG, filesystem |
 | Frontend | `frontend/src/` | Read-only projects, graph, and running runs | REST JSON | Browser visualization | Agent API only |
-| Evaluation | `src/polymerhus/analysis/evaluation.py`, `lightrag/evaluation.py`, `tests/` | Compare variants and assert contracts/live gates | Fixtures, scenarios, artifacts | Metrics, assertions, benchmark JSON | Unit/integration/e2e environments |
+| Engineering validation | `src/polymerhus/analysis/evaluation.py`, `lightrag/evaluation.py`, `tests/` | Compare component variants and assert contracts/live gates | Fixtures, scenarios, selected artifacts | Metrics, assertions, benchmark JSON | Unit/integration/e2e environments |
+| Product evaluation harness | design only: `docs/design/eval-harness-design.md` | Measure end-to-end vulnerability discovery across controlled targets | Target catalogue, ground truth, complete pipeline evidence | Per-vulnerability verdicts and aggregate performance report | **NOT IMPLEMENTED** |
 
 ## Boundary details
 
@@ -128,7 +129,7 @@ The agent API exposes project creation/listing, settings, graph and running-run 
 | PostgreSQL `polymerhus_gateway` DB | LiteLLM-managed provider/model/key schema | co-located gateway only |
 | Neo4j | project-scoped L0 and L1 graph | Recon curator, Analysis, graph API, Hunting read views |
 | LightRAG volume | GraphML plus vector/KV/document-status files | LightRAG service and ingestion audit |
-| Hunting data tree | orchestration configs/notes, hunter specs/notes, pod variants/logs/exports | orchestrator, surfer/mover, hunter, pod, evaluator |
+| Hunting data tree | orchestration configs/notes, hunter specs/notes, pod variants/logs/exports | orchestrator, surfer/mover, hunter, pod, human review; future evaluation harness |
 | Kali HTTP-history volume | captured request/response artifacts | recon context and hunting replay/evidence |
 
 ## Configuration and ports

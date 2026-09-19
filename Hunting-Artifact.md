@@ -21,7 +21,8 @@ flowchart LR
     RO --> IN[Interpretation]
     KO --> IN
     IN --> PX[PodExport]
-    PX --> DOWN[Hunter feedback, evaluation, human review]
+    PX --> DOWN[Hunter feedback and human review]
+    PX -. future input .-> EH[Product evaluation harness<br/>NOT IMPLEMENTED]
 ```
 
 ## Schema family
@@ -30,11 +31,11 @@ flowchart LR
 |---|---|---|---|
 | `HuntConfig` | `hunt_id`, `unit_id`, `fault_class`, lifecycle `status`, vulnerability class, sub-fault IDs, prompt template, L0 surface context, defences, preconditions, prior insights | Hunt orchestrator | Hunter session |
 | `TestImplementationSpec` | target URL/unit ID, verification symptoms, testing pattern, assumptions, payload-vector space, rationale, interpretation guidance, parent/provenance | Hunter | Executor pod |
-| `VariantSpec` | ref, parent ref, declined attribute, derived spec | Pod variant stage | Pod runner/triager and evaluator |
-| `RawObservation` | probe/variant refs, request, HTTP status/headers/body or stdout/stderr/return code, duration, HTTP artifact refs | Exec tool | Triager/evaluator |
-| `KbObservation` | query, fault/technology context, symptoms, techniques, source | LightRAG tool recording | Pod reasoning/evaluator |
+| `VariantSpec` | ref, parent ref, declined attribute, derived spec | Pod variant stage | Pod runner/triager; future evaluation harness |
+| `RawObservation` | probe/variant refs, request, HTTP status/headers/body or stdout/stderr/return code, duration, HTTP artifact refs | Exec tool | Triager; future evaluation harness |
+| `KbObservation` | query, fault/technology context, symptoms, techniques, source | LightRAG tool recording | Pod reasoning; future evaluation harness |
 | `Interpretation` | variant, classification, note | Pod triager | Pod termination and parent feedback |
-| `PodExport` | binary verdict, terminal reason, iterations, clean flag, init validation, variants, raw observations, interpretations, error | Pod terminal node | Hunter/evaluation/review |
+| `PodExport` | binary verdict, terminal reason, iterations, clean flag, init validation, variants, raw observations, interpretations, error | Pod terminal node | Hunter/human review; future evaluation harness |
 
 `SpecItem` in `hunter_state.py` adds cross-store references: `fault_key`, `spec_ref`, and `experiment_ref`. The experiment log’s executed ledger is also the deduplication record for probe attempts.
 
@@ -68,7 +69,7 @@ Produced/consumed directories are at-least-once inboxes with an at-most-once ses
 | Observations and analyst judgments | Hypotheses, tests, variants, outcomes |
 | Neo4j, idempotent graph identities | YAML/filesystem produced/consumed protocol |
 | Curators are sole writers | Orchestrator, hunter, and pod own distinct stores |
-| Read broadly by analysis/UI/hunting | Consumed by the next hunting stage and evaluators |
+| Read broadly by analysis/UI/hunting | Consumed by the next hunting stage and human review; designed as input to the future evaluation harness |
 
 ## Traceability
 

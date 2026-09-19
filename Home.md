@@ -20,7 +20,7 @@ flowchart LR
     L1 --> H[Hunting]
     K[LightRAG methodology] --> H
     H --> E[Hunt configs, test specs, experiment logs, pod exports]
-    E --> V[Evaluation / review]
+    E --> V[Operator / evidence review]
     API --> PG[(PostgreSQL)]
     API -. traces .-> LF[Langfuse]
 ```
@@ -32,7 +32,9 @@ flowchart LR
 - [Agent Architecture](Agent-Architecture), [Recon](Recon), [Analysis](Analysis), and [Hunting](Hunting) — subsystem zooms.
 - [Skills](Skills) — prompt skills and their runtime loader.
 - [Attack Surface Data Model — L1](Attack-Surface-Data-Model-L1), [Hunting Artifact](Hunting-Artifact), and [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer) — knowledge and evidence.
-- [Evaluation System](Evaluation-System) and [Current Results](Current-Results) — what is measured and what is actually verified.
+- [Engineering Validation](Engineering-Validation) — how components and integration seams are checked.
+- [Evaluation Harness](Evaluation-Harness) — the designed, not-yet-implemented whole-system benchmark.
+- [Current Results](Current-Results) — what repository evidence currently supports.
 - [Architecture Cross-Reference](Architecture-Cross-Reference) — the onboarding matrix.
 - [Design Decisions](Design-Decisions) — choices, alternatives, and current discrepancies.
 - [PowerPoint Storyboard](PowerPoint-Storyboard) — the 16-slide visual narrative derived from this Wiki.

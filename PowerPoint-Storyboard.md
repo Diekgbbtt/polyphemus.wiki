@@ -26,8 +26,8 @@ Audience: technical stakeholders who need architectural understanding, not code-
 
 - **Objective / key message:** make the whole system understandable in 30 seconds.
 - **Visual layout:** one horizontal backbone; supporting planes above/below.
-- **Components:** Operator/API; Recon; L0; Analysis; L1; Hunting; artifacts; Evaluation. Supporting: LightRAG, PostgreSQL/checkpoints, Langfuse.
-- **Arrows/data flow:** Operator → Recon → L0 → Analysis → L1 → Hunting → evidence → evaluation; LightRAG feeds hunting.
+- **Components:** Operator/API; Recon; L0; Analysis; L1; Hunting; artifacts; human review. Supporting: LightRAG, PostgreSQL/checkpoints, Langfuse.
+- **Arrows/data flow:** Operator → Recon → L0 → Analysis → L1 → Hunting → evidence → review; LightRAG feeds hunting. Do not depict a product evaluation stage as implemented.
 - **Short text:** “Target truth stays in L0/L1. Methodology comes from LightRAG. Experimental truth stays in hunting evidence.”
 - **Repository modules:** `app/main.py`, `recon/`, `analysis/`, `attack/hunting/`, `lightrag/`.
 - **Wiki:** [System Overview](System-Overview).
@@ -122,25 +122,25 @@ Audience: technical stakeholders who need architectural understanding, not code-
 - **Repository modules:** `src/polymerhus/ingestion/`, `lightrag/{tool,pipeline,service,ontology}.py`.
 - **Wiki:** [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer).
 
-## Slide 13 — Evaluation System
+## Slide 13 — Engineering Validation vs Product Evaluation
 
-- **Objective / key message:** evaluation is layered and evidence-driven; live dependency gates are explicit.
-- **Visual layout:** funnel from scenario to metric, with four horizontal test-tier bands.
-- **Components:** fixture/matrix; execution; graph/artifacts/traces; expected result; evaluator/assertions; metric. Bands: unit, integration, e2e, domain benchmark.
-- **Arrows/data flow:** scenario → execution → evidence → deterministic comparison → result; dashed external gate.
-- **Short text:** “A skipped live gate is unavailable evidence, not a pass.”
-- **Repository modules:** `tests/`, `analysis/evaluation.py`, `lightrag/evaluation.py`, benchmark scripts.
-- **Wiki:** [Evaluation System](Evaluation-System).
+- **Objective / key message:** Polyphemus validates its components, but does not yet measure whole-system vulnerability-discovery performance across target machines.
+- **Visual layout:** split screen. Left, green/implemented engineering-validation pyramid. Right, outlined/planned product-evaluation pipeline labelled `NOT IMPLEMENTED`.
+- **Components:** left: unit, integration, conditional e2e, Analysis and LightRAG checks. Right: target catalogue + difficulty, fresh trial, Recon → Analysis → Hunting, evidence oracle, aggregate report.
+- **Arrows/data flow:** left: fixture → component/workflow → assertion. Right: machine + ground truth → complete execution → oracle → per-machine and aggregate metrics.
+- **Short text:** “We know whether the gears work; we do not yet have a defensible cross-machine performance score.”
+- **Repository modules:** implemented: `tests/`, `analysis/evaluation.py`, `lightrag/evaluation.py`; design only: `docs/design/eval-harness-design.md`.
+- **Wiki:** [Engineering Validation](Engineering-Validation), [Evaluation Harness](Evaluation-Harness).
 
-## Slide 14 — Current Results
+## Slide 14 — Current Evidence, Not a Product Score
 
-- **Objective / key message:** distinguish current implementation evidence, historical measured snapshots, and unknowns.
+- **Objective / key message:** distinguish engineering evidence and historical component snapshots from unavailable product-performance results.
 - **Visual layout:** three columns with icons: VERIFIED, PARTIALLY VERIFIED, NOT YET VERIFIED.
-- **Components:** implemented Recon/L1/full hunting wiring; 324 test files / 3,936 cases discovered before one dependency collection error; historical 2,960 unit run; L1 live counts; LightRAG 119/2,873/2,379 and 8/8 benchmark; absent full discovery score.
+- **Components:** implemented Recon/L1/full hunting wiring; 324 test files / 3,936 cases discovered before one dependency collection error; historical 2,960 unit run; L1 live counts; LightRAG 119/2,873/2,379 and 8/8 benchmark; explicit `NOT AVAILABLE` tiles for machine count, difficulty coverage, discovery rate, false positives, and pass@k.
 - **Arrows/data flow:** none; use compact metric tiles with date/source footnotes.
-- **Short text:** “Strong contract evidence; live end-to-end discovery effectiveness remains unmeasured.”
+- **Short text:** “Engineering confidence is not product-performance evidence.”
 - **Repository modules:** `STATE.md`, `tests/`, committed benchmark JSON, eval design.
-- **Wiki:** [Current Results](Current-Results).
+- **Wiki:** [Current Results](Current-Results), [Evaluation Harness](Evaluation-Harness).
 
 ## Slide 15 — Current Limitations / Open Work
 
@@ -156,7 +156,7 @@ Audience: technical stakeholders who need architectural understanding, not code-
 
 - **Objective / key message:** reconnect every abstraction into one traceable evidence chain.
 - **Visual layout:** reuse Slide 3 backbone, now annotated with each persisted artifact and owner.
-- **Components:** Recon → Observation/L0 → Analysis/L1 → HuntConfig → TestImplementationSpec → experiment log/PodExport → Evaluation; LightRAG, PG, and Langfuse as supporting planes.
+- **Components:** implemented lane: Recon → Observation/L0 → Analysis/L1 → HuntConfig → TestImplementationSpec → experiment log/PodExport → human review. Future lane: target catalogue + ground truth → trial runner → oracle → product report, clearly labelled `NOT IMPLEMENTED`. LightRAG, PG, and Langfuse remain supporting planes.
 - **Arrows/data flow:** solid arrows for data ownership; dashed arrows for methodology/telemetry; label stores.
 - **Short text:** “Every transition has an owner, a typed contract, a persistence boundary, and a downstream consumer.”
 - **Repository modules:** cross-reference matrix paths.

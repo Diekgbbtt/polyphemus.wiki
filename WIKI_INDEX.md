@@ -17,9 +17,10 @@ Home
 │   ├── 8. Attack Surface Data Model — L1
 │   ├── 9. Abstraction Layer — Hunting Artifact
 │   └── 10. LightRAG / Knowledge Layer
-├── Evaluation
-│   ├── 11. Evaluation System
-│   └── 12. Current Results
+├── Validation and Evaluation
+│   ├── 11. Engineering Validation
+│   ├── 12. Evaluation Harness — not implemented
+│   └── 13. Current Evidence and Results
 ├── Architecture Cross-Reference
 ├── Design Decisions and Alternatives
 └── PowerPoint Storyboard
@@ -38,21 +39,22 @@ Home
 | 6 | [Hunting](Hunting) | hypothesis/test/evidence lifecycle | L1, skills, LightRAG | artifacts/evaluation |
 | 7 | [Skills](Skills) | prompt-skill architecture/catalogue | agent architecture | all reasoning roles |
 | 8 | [Attack Surface Data Model — L1](Attack-Surface-Data-Model-L1) | L0/L1 graph model and provenance | recon/analysis | hunting/UI |
-| 9 | [Hunting Artifact](Hunting-Artifact) | concrete artifact lineage | hunting, L1, LightRAG | evaluation |
+| 9 | [Hunting Artifact](Hunting-Artifact) | concrete artifact lineage | hunting, L1, LightRAG | downstream hunting stages; future evaluation harness |
 | 10 | [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer) | ingestion/retrieval/validation | ingestion sources | hunting artifacts |
-| 11 | [Evaluation System](Evaluation-System) | implemented evaluation tiers | all modules | current results |
-| 12 | [Current Results](Current-Results) | verified/partial/unverified status | tests and committed evidence | planning/presentation |
-| 13 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
-| 14 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
-| 15 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 16-slide architectural presentation plan | all architecture pages | future `.pptx` production |
+| 11 | [Engineering Validation](Engineering-Validation) | implemented component and integration checks | all modules | current evidence |
+| 12 | [Evaluation Harness](Evaluation-Harness) | designed whole-system performance benchmark; not implemented | complete pipeline and benchmark ground truth | future product results |
+| 13 | [Current Evidence and Results](Current-Results) | verified/partial/unverified engineering evidence; no product score | tests and committed evidence | planning/presentation |
+| 14 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
+| 15 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
+| 16 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 16-slide architectural presentation plan | all architecture pages | future `.pptx` production |
 
 ## Narrative paths
 
 - **New technical stakeholder:** Home → System Overview → System Topology → Current Results.
 - **New developer:** System Topology → Architecture Cross-Reference → relevant subsystem → data model → Design Decisions.
-- **Security/ML reviewer:** Recon → Analysis → Hunting → Hunting Artifact → Evaluation System.
+- **Security/ML reviewer:** Recon → Analysis → Hunting → Hunting Artifact → Engineering Validation → Evaluation Harness.
 - **Knowledge engineer:** LightRAG / Knowledge Layer → Skills → Hunting Artifact → Current Results.
-- **Presentation author:** System Overview → zoom pages → data-model pages → Evaluation/Results → [PowerPoint Storyboard](PowerPoint-Storyboard).
+- **Presentation author:** System Overview → zoom pages → data-model pages → Engineering Validation → Evaluation Harness → Current Results → [PowerPoint Storyboard](PowerPoint-Storyboard).
 
 ## Maintenance contract
 

@@ -1,6 +1,17 @@
-# Current Results
+# Current Evidence and Results
 
-This page separates repository-verifiable implementation from historical run records and from work that has not been demonstrated. “Verified” here means the implementation/evidence exists in the `dev` snapshot inspected on 2026-09-18; it does not imply that every live test was rerun for this documentation change.
+This page reports engineering-validation and historical component evidence. It is **not** a whole-system performance report. “Verified” here means the implementation/evidence exists in the `dev` snapshot inspected on 2026-09-18; it does not imply that every live test was rerun for this documentation change.
+
+## Product-evaluation status
+
+| Question | Current answer |
+|---|---|
+| How many benchmark target machines have been evaluated? | NOT AVAILABLE |
+| Which difficulty levels were covered? | NOT AVAILABLE |
+| What is the vulnerability-identification rate? | NOT AVAILABLE |
+| What are pass@1/pass@3 and false-positive rates? | NOT AVAILABLE |
+
+Those answers require the not-yet-implemented [Evaluation Harness](Evaluation-Harness). The evidence below establishes implementation and component behaviour, not overall vulnerability-discovery performance.
 
 ## VERIFIED from current repository evidence
 
@@ -27,11 +38,11 @@ These results are committed evidence, but are environment-, model-, target-, or 
 | `docs/design/lightrag/preprocessing_pipeline.md` | 119 processed documents; final graph 2,873 entities / 2,379 relations | Committed store/gate snapshot; rebuild required after corpus changes |
 | Same LightRAG record | ontology query benchmark 9/9 complete, zero errors, 2,893,542 raw context bytes | Retrieval-volume/completeness evidence, not answer correctness alone |
 | `lightrag/data/lightrag/benchmarks/wstg_writeup_generation_benchmark_live.json` | 8/8 expected executions, zero recorded errors across WSTG and WSTG+writeup | Live benchmark snapshot generated 2026-08-04 |
-| Hunting full-machine e2e harness | asserts traversal over 22 L1 testable units on a named live source project | Conditional live test; orchestrator-only harness text is older than current full wiring |
+| Hunting state-machine e2e test (`test_hunting_orchestrator_full_machine_eval.py`) | asserts traversal over 22 L1 testable units on a named live source project | Conditional workflow check; despite its filename, it is not a benchmark across vulnerable machines or difficulty tiers |
 
 ## NOT YET VERIFIED
 
-- The complete vulnerability-discovery pipeline has no implemented WebExploitBench oracle or published pass@k result; its design is in `docs/design/eval-harness-design.md`.
+- The complete vulnerability-discovery pipeline has no implemented WebExploitBench runner/oracle or published cross-target result; its design is described on [Evaluation Harness](Evaluation-Harness) and in `docs/design/eval-harness-design.md`.
 - No current rerun of the full pytest suite was established for this documentation snapshot. `pytest --collect-only -q` on 2026-09-18 discovered 3,936 cases, then exited with one collection error because `litellm` was not installed for `tests/test_gateway_reasoning_passthrough.py`; no new green count is claimed.
 - Steel/CDP coverage remains credential- and service-dependent; no fresh live Steel crawl was run here.
 - External LLM, Langfuse, LightRAG, Neo4j, PostgreSQL, and Kali live gates were not all exercised together for this documentation change.
@@ -44,7 +55,7 @@ Current GitHub issue evidence was read on 2026-09-18. Relevant open items includ
 
 ## Interpretation rule
 
-Do not aggregate these rows into a single “success percentage.” Contract correctness, graph quality, retrieval completeness, vulnerability discovery, and live infrastructure availability measure different things.
+Do not aggregate these rows into a single “success percentage.” Contract correctness, graph quality, retrieval completeness, vulnerability discovery, and live infrastructure availability measure different things. Until the product evaluation harness exists, no machine-count, difficulty-stratified discovery rate, or overall Polyphemus performance score is available.
 
 ## Traceability
 

@@ -12,9 +12,10 @@
   - [Attack Surface L1](Attack-Surface-Data-Model-L1)
   - [Hunting Artifact](Hunting-Artifact)
   - [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer)
-- **Evaluation**
-  - [Evaluation System](Evaluation-System)
-  - [Current Results](Current-Results)
+- **Validation & evaluation**
+  - [Engineering Validation](Engineering-Validation)
+  - [Evaluation Harness — not implemented](Evaluation-Harness)
+  - [Current Evidence and Results](Current-Results)
 - [Architecture Cross-Reference](Architecture-Cross-Reference)
 - [Design Decisions](Design-Decisions)
 - [PowerPoint Storyboard](PowerPoint-Storyboard)

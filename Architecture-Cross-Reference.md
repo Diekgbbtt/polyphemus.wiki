@@ -24,13 +24,14 @@ This matrix is the quickest way to locate a responsibility, its contracts, and i
 | Hunting mover | `surfer.py`, `mover.py` | produced configs/specs, registry | admitted sessions, consumed moves, retries | filesystem markers + runtime registry | hunting runtime loop | RuntimeManager |
 | Hunter | `hunter_graph.py`, `hunting_agent.py` | `HuntConfig`, graph, KB, history | `TestImplementationSpec`, notes | HunterMemoryStore | surfer | tools, LightRAG, pod inbox |
 | Executor pod | `attack/hunting/pod/` | test spec, exec/KB tools | variants, evidence, `PodExport` | PodMemoryStore | surfer | Kali exec/history, LightRAG |
-| Hunting Artifact | concrete schemas across hunting package | L1 context, methodology, observations | config/spec/log/export lineage | hunting filesystem | each hunting stage | next stage/evaluation |
+| Hunting Artifact | concrete schemas across hunting package | L1 context, methodology, observations | config/spec/log/export lineage | hunting filesystem | each hunting stage | next stage/human review; future evaluation harness |
 | Skills | `skills/`, `recon/domain/skills.py` | Markdown + fallback | cached prompt body | repository/process cache | role prompt builders | filesystem only |
 | Ingestion | `src/polymerhus/ingestion/` | file/URL | normalized source, upload/audit status | PG + filesystem + LightRAG | ingestion API/n8n | downloader, LightRAG |
 | LightRAG | `lightrag/`, service container | methodology docs and structured query | retrieval context, validated bundles | graph/vector/KV + optional PG bundle | hunter/pod/API | LightRAG HTTP, query LLM |
 | Frontend | `frontend/src/` | projects/graph/runs REST | browser views | browser-only | user | agent API |
 | Observability | `app/observability/`, tracing helpers | run/turn/tool metadata | traces/generations | external Langfuse | all agent modules | Langfuse |
-| Evaluation | `analysis/evaluation.py`, `lightrag/evaluation.py`, `tests/` | scenarios, artifacts, expected values | metrics/assertions/JSON | benchmark files and CI output | developer/CI | modules/live services |
+| Engineering validation | `analysis/evaluation.py`, `lightrag/evaluation.py`, `tests/` | component scenarios, selected artifacts, expected values | metrics/assertions/JSON | benchmark files and CI output | developer/CI | modules/live services |
+| Product evaluation harness | design only: `docs/design/eval-harness-design.md` | target catalogue, ground truth, full-pipeline evidence | per-vulnerability verdicts, discovery metrics, pass@k | not available | future benchmark operator | **NOT IMPLEMENTED** |
 
 ## End-to-end data flow
 
@@ -48,7 +49,8 @@ flowchart LR
     K[LightRAG methodology] --> S
     S --> X[Executed variants]
     X --> E[Raw + interpreted evidence / PodExport]
-    E --> V[Evaluation and review]
+    E --> V[Human evidence review]
+    E -. future input .-> EH[Product evaluation harness<br/>NOT IMPLEMENTED]
     CP --> P[(Run state + checkpoints)]
 ```
 

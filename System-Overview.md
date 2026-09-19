@@ -38,7 +38,7 @@ flowchart TD
     KB --> HA
     KB --> POD
     POD --> PE[PodExport + experiment trail]
-    PE --> EV[Evaluation / human review]
+    PE --> EV[Human evidence review]
 ```
 
 Analysis is decoupled from recon: recon pushes curated chunks and an end marker, while an independently registered analysis run drains the FIFO. Hunting is launched separately and reads the resulting L1 projection. See `src/polymerhus/analysis/feed.py`, `src/polymerhus/analysis/lifecycle.py`, and `src/polymerhus/attack/hunting/runtime.py`.
@@ -65,7 +65,7 @@ The default Compose topology contains PostgreSQL/pgvector, Neo4j, Kali MCP plus 
 
 ## Main outputs
 
-The primary machine-readable outputs are the L0/L1 graph, run/job status rows, hunting artifacts and experiment evidence, and methodology bundles. The frontend exposes graph and run views; evaluation code turns selected artifacts into comparison metrics and test assertions.
+The primary machine-readable outputs are the L0/L1 graph, run/job status rows, hunting artifacts and experiment evidence, and methodology bundles. The frontend exposes graph and run views. Existing validation code turns selected component outputs into comparison metrics and test assertions; no implemented harness currently aggregates complete pipeline runs into a cross-target vulnerability-discovery score.
 
 ## Traceability
 
