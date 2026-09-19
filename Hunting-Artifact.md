@@ -1,12 +1,10 @@
 # Abstraction Layer — Hunting Artifact
 
-## Actual implementation name
+## Architectural abstraction
 
-There is no single class or schema named `HuntingArtifact` in the current repository. The architectural abstraction is a **lineage of typed artifacts**:
+The Hunting Artifact is an architectural abstraction composed of a **lineage of typed artifacts**:
 
 `HuntConfig` → `TestImplementationSpec` → `VariantSpec` + experiment log → `PodExport`.
-
-Using the conceptual name is useful in diagrams, but code and integrations must name the concrete record they consume.
 
 ## Why the abstraction exists
 
