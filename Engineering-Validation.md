@@ -1,6 +1,6 @@
 # Engineering Validation
 
-This page documents how Polyphemus verifies that its individual components and integration seams behave as designed. It answers **"do the system's gears work?"**, not **"how well does Polyphemus discover vulnerabilities across a representative set of target machines?"**
+This page documents how Polyphemus verifies that its individual components and integration seams behave as designed. It answers **"do the system's gears work?"**
 
 The implemented validation surfaces comprise unit contracts, integration tests against stores and services, end-to-end workflow checks, and component-specific quality measurements for Analysis and LightRAG. The separate product evaluation harness required to measure whole-system vulnerability-discovery performance is not implemented.
 

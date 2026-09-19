@@ -1,6 +1,6 @@
 # Polyphemus Wiki Index
 
-Documentation baseline: local `dev` at commit `416ac6b` (`docs(hunting): single-source the HTTP-history tool contract (#196)`), inspected 2026-09-18. GitHub issue state was read on the same date. Historical metrics retain their own dates on [Current Results](Current-Results).
+Documentation baseline: local `dev` at commit `416ac6b` (`docs(hunting): single-source the HTTP-history tool contract (#196)`), inspected 2026-09-18. GitHub issue state was read on the same date.
 
 ## Proposed hierarchy
 
@@ -19,8 +19,7 @@ Home
 │   └── 10. LightRAG / Knowledge Layer
 ├── Validation and Evaluation
 │   ├── 11. Engineering Validation
-│   ├── 12. Evaluation Harness — not implemented
-│   └── 13. Current Evidence and Results
+│   └── 12. Evaluation Harness — not implemented
 ├── Architecture Cross-Reference
 ├── Design Decisions and Alternatives
 └── PowerPoint Storyboard
@@ -41,20 +40,19 @@ Home
 | 8 | [Attack Surface Data Model — L1](Attack-Surface-Data-Model-L1) | L0/L1 graph model and provenance | recon/analysis | hunting/UI |
 | 9 | [Hunting Artifact](Hunting-Artifact) | concrete artifact lineage | hunting, L1, LightRAG | downstream hunting stages; future evaluation harness |
 | 10 | [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer) | ingestion/retrieval/validation | ingestion sources | hunting artifacts |
-| 11 | [Engineering Validation](Engineering-Validation) | implemented component and integration checks | all modules | current evidence |
+| 11 | [Engineering Validation](Engineering-Validation) | implemented component and integration checks | all modules | presentation/decision records |
 | 12 | [Evaluation Harness](Evaluation-Harness) | reserved | — | — |
-| 13 | [Current Evidence and Results](Current-Results) | verified/partial/unverified engineering evidence; no product score | tests and committed evidence | planning/presentation |
-| 14 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
-| 15 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
-| 16 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 13-slide architectural presentation plan | all architecture pages | future `.pptx` production |
+| 13 | [Architecture Cross-Reference](Architecture-Cross-Reference) | onboarding contract matrix | all pages | code navigation |
+| 14 | [Design Decisions](Design-Decisions) | rationale, alternatives, discrepancies | code/design docs | future ADR updates |
+| 15 | [PowerPoint Storyboard](PowerPoint-Storyboard) | 13-slide architectural presentation plan | all architecture pages | future `.pptx` production |
 
 ## Narrative paths
 
-- **New technical stakeholder:** Home → System Overview → System Topology → Current Results.
+- **New technical stakeholder:** Home → System Overview → System Topology.
 - **New developer:** System Topology → Architecture Cross-Reference → relevant subsystem → data model → Design Decisions.
 - **Security/ML reviewer:** Recon → Analysis → Hunting → Hunting Artifact → Engineering Validation.
-- **Knowledge engineer:** LightRAG / Knowledge Layer → Skills → Hunting Artifact → Current Results.
-- **Presentation author:** System Overview → zoom pages → data-model pages → Engineering Validation → Current Results → [PowerPoint Storyboard](PowerPoint-Storyboard).
+- **Knowledge engineer:** LightRAG / Knowledge Layer → Skills → Hunting Artifact.
+- **Presentation author:** System Overview → zoom pages → data-model pages → Engineering Validation → [PowerPoint Storyboard](PowerPoint-Storyboard).
 
 ## Maintenance contract
 

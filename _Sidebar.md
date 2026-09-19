@@ -14,7 +14,6 @@
   - [LightRAG / Knowledge Layer](LightRAG-Knowledge-Layer)
 - **Validation & evaluation**
   - [Engineering Validation](Engineering-Validation)
-  - [Current Evidence and Results](Current-Results)
 - [Architecture Cross-Reference](Architecture-Cross-Reference)
 - [Design Decisions](Design-Decisions)
 - [PowerPoint Storyboard](PowerPoint-Storyboard)
