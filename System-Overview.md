@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-Polyphemus discovers web-application attack surface and tests evidence-grounded vulnerability hypotheses. Its production boundary is vulnerability discovery: the test-executor pod may issue active probes and confirm symptoms, but `src/polymerhus/attack/exploit/` contains no implemented exploitation subsystem.
+Polyphemus discovers web-application attack surface and tests evidence-grounded vulnerability hypotheses. It currently implements vulnerability discovery and evidence-backed verification: the test-executor pod may issue active probes and confirm symptoms. The `src/polymerhus/attack/exploit/` package is a designed-but-not-built architectural placeholder; capability-to-impact chaining and post-exploitation are not implemented.
 
 The architecture preserves four different kinds of knowledge:
 
