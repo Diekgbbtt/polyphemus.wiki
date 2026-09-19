@@ -6,13 +6,13 @@ A Polyphemus skill is a Markdown instruction body used as part of an LLM role’
 
 ```mermaid
 flowchart LR
-    F[skills/category/name/SKILL.md] --> LD[skill_for(name, fallback)]
-    LD -->|strip YAML front matter| C[process cache]
-    C --> RP[role prompt builder]
-    RP --> AG[one-shot or session agent]
-    TOOLS[typed Python tools] --> AG
-    AG --> OUT[typed proposal / tool calls]
-    MISS[missing or unreadable file] --> FB[caller fallback]
+    F["skills/category/name/SKILL.md"] --> LD["skill_for(name, fallback)"]
+    LD -->|strip YAML front matter| C["process cache"]
+    C --> RP["role prompt builder"]
+    RP --> AG["one-shot or session agent"]
+    TOOLS["typed Python tools"] --> AG
+    AG --> OUT["typed proposal / tool calls"]
+    MISS["missing or unreadable file"] --> FB["caller fallback"]
     FB --> C
 ```
 
