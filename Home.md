@@ -36,6 +36,7 @@ flowchart LR
 - [Architecture Cross-Reference](Architecture-Cross-Reference) — the onboarding matrix.
 - [Design Decisions](Design-Decisions) — choices, alternatives, and current discrepancies.
 - [PowerPoint Storyboard](PowerPoint-Storyboard) — the 13-slide visual narrative derived from this Wiki.
+- [Download the updated PowerPoint](https://raw.githubusercontent.com/wiki/Diekgbbtt/polyphemus/presentation/Polyphemus-Eval-Overview.pptx) — 18-slide deck, with styled agent-context and operator-dependency slides and the proposed ground-truth / hunting kill-chain comparison.
 
 ## Primary repository anchors
 

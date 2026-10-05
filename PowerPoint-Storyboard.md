@@ -1,5 +1,11 @@
 # Polyphemus — PowerPoint Storyboard
 
+## Download the presentation
+
+[Download the updated PowerPoint (.pptx)](https://raw.githubusercontent.com/wiki/Diekgbbtt/polyphemus/presentation/Polyphemus-Eval-Overview.pptx)
+
+The editable 18-slide deck includes the restyled slides 6 (Agents Cortex) and 12 (External Operator Data Dependencies), plus the proposed ground-truth / hunting kill-chain comparison on slide 17. The storyboard below is the original 13-slide plan, not an index of the final deck.
+
 Audience: technical stakeholders who need architectural understanding, not code-level implementation detail. Target: 13 slides, approximately 20–30 minutes. Visual language: observed facts in blue, derived knowledge in purple, hunting artifacts in orange, persistent stores as cylinders, external services with dashed borders. Every slide should carry a small footer with the referenced repository paths and Wiki page.
 
 ## Slide 1 — Polyphemus
